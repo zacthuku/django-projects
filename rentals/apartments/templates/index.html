@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Rentals</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>           
+    <header>
+        <h1>Available Apartments for Rent</h1>
+    </header>
+    <main>
+        <section class="apartment-list">
+            {% for apartment in apartments %}
+                <article class="apartment-card">
+                    <img src="{{ apartment.image.url }}" alt="Image of {{ apartment.title }}">
+                    <h2>{{ apartment.title }}</h2>
+                    <p>{{ apartment.description }}</p>
+                    <p><strong>Price:</strong> ${{ apartment.price_per_month }} per month</p>
+                    <p><strong>Location:</strong> {{ apartment.location }}</p>
+                    <a href="{% url 'apartment_detail' apartment.id %}">View Details</a>
+                </article>
+            {% empty %}
+                <p>No apartments available at the moment. Please check back later.</p>
+            {% endfor %}
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Apartment Rentals</p>
+    </footer>
+</body>
+</html>
